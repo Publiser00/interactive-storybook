@@ -1,0 +1,1955 @@
+
+/*
+Copyright 2018 The Jua Project Authors
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+*/
+  @font-face {
+    font-family: "Tori Story";
+    src: url('data:font/woff;base64,@@base64[assets/fonts/tori-jua.woff]@@') format('woff');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  #tori-library {
+    --shelf-paper: #eee3d2;
+    --book-shape: 18 / 25;
+    --spine-slot: clamp(44px, 7.4cqw, 54px);
+    --shelf-font: "Tori Story", Nunito, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    container-type: inline-size;
+  }
+
+  #tori-library .ts-library-shelf:not([hidden]) {
+    position: relative;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    box-sizing: border-box;
+    aspect-ratio: 3 / 2;
+    padding: clamp(13px, 3.5cqw, 32px) 0;
+    background-color: var(--shelf-paper);
+    background-image: var(--library-scene, none);
+    background-position: center;
+    background-size: cover;
+  }
+
+  #tori-library .ts-library-books {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: repeat(3, var(--spine-slot));
+    align-items: end;
+    width: max-content;
+  }
+
+  #tori-library .ts-library-books::before {
+    position: absolute;
+    z-index: -1;
+    inset: calc(-1 * clamp(7px, 1.8cqw, 13px)) 2px 0;
+    border: clamp(4px, 1cqw, 7px) solid #cbb495;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    background: linear-gradient(90deg, #856a5030, transparent 14% 87%, #856a5025),
+      linear-gradient(#977b5a46, transparent 25%), #e4d1b4;
+    box-shadow: inset 0 2px 0 #856a5042;
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-library .ts-library-spine {
+    --spine-paper: #515783;
+    --spine-edge: #393c63;
+    --spine-ink: #fff1d4;
+    --spine-height: clamp(115px, 26cqw, 190px);
+    --spine-inset: clamp(6px, 1.05cqw, 8px);
+    --spine-offset: 0px;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 44px;
+    min-height: 44px;
+    height: var(--spine-height);
+    padding: 2px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: var(--spine-ink);
+    touch-action: manipulation;
+  }
+
+  #tori-library .ts-library-spine:first-child { --spine-offset: var(--spine-inset); }
+  #tori-library .ts-library-spine:last-child { --spine-offset: calc(-1 * var(--spine-inset)); }
+
+  #tori-library .ts-library-spine::before,
+  #tori-library .ts-library-spine::after,
+  #tori-library .ts-library-spine-title {
+    transform: translateX(var(--spine-offset));
+  }
+
+  #tori-library .ts-library-spine::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 var(--spine-inset);
+    border: 1px solid var(--spine-edge);
+    border-radius: 6px 5px 3px 3px;
+    background: linear-gradient(90deg, #30223842 0 6%, transparent 16% 90%, #fff4d429 99%),
+      repeating-linear-gradient(174deg, #fff9df09 0 1px, transparent 1px 6px), var(--spine-paper);
+    box-shadow: 2px 2px 1px #76583c40, inset 1px 0 0 #fff1cd3d;
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-library .ts-library-spine[data-book="harbor"] {
+    --spine-paper: #326c80;
+    --spine-edge: #295263;
+    height: calc(var(--spine-height) * .94);
+  }
+
+  #tori-library .ts-library-spine[data-book="momo"] {
+    --spine-paper: #d49366;
+    --spine-edge: #a76b4e;
+    --spine-ink: #3e2a1e;
+    height: calc(var(--spine-height) * .98);
+  }
+
+  #tori-library .ts-library-spine::after {
+    position: absolute;
+    inset: 6% calc(var(--spine-inset) + 6px);
+    border-top: 1px solid #f9e7b67d;
+    border-bottom: 1px solid #f9e7b67d;
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-library .ts-library-spine-title {
+    font-family: var(--shelf-font);
+    font-size: clamp(11.5px, 2.08cqw, 15px);
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -.025em;
+    word-spacing: -.72em;
+    text-align: center;
+    writing-mode: vertical-rl;
+    text-orientation: upright;
+    white-space: nowrap;
+  }
+
+  @container (max-width: 500px) {
+    #tori-library .ts-library-spine::after { display: none; }
+  }
+
+  #tori-library .ts-library-ledge {
+    width: calc(3 * var(--spine-slot) + clamp(12px, 2.5cqw, 18px));
+    height: clamp(8px, 1.7cqw, 12px);
+    background: linear-gradient(#d4bc9a 0 34%, #b99c79 34%);
+    clip-path: polygon(0 0, 100% 0, 99.1% 63%, 96.5% 100%, 3.5% 100%, .9% 63%);
+  }
+
+  #tori-library .ts-library-preview:not([hidden]) {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #f8e7c29e;
+  }
+
+  #tori-library .ts-library-preview-main {
+    display: grid;
+    width: 100%;
+    min-height: 0;
+    place-items: center;
+  }
+
+  #tori-library .ts-library-preview:has(.ts-music-credit:not([hidden])) {
+    grid-template-rows: minmax(0, 1fr) auto;
+  }
+
+  #tori-library .ts-library-preview:has(.ts-music-credit:not([hidden])) .ts-library-preview-main {
+    align-self: stretch;
+    container-type: size;
+  }
+
+  #tori-library .ts-library-preview:has(.ts-music-credit:not([hidden])) .ts-library-preview-face {
+    max-width: max(0px, calc(.72 * (100cqh - 2 * clamp(9px, 2.5cqw, 17px) - 4px)));
+  }
+
+  #tori-library .ts-music-credit {
+    width: min(96%, 530px);
+    padding: 0 4px 1px;
+    background: #faebcde8;
+    color: #61442e;
+    font: 400 clamp(11px, 3.65cqw, 14px) / 1.25 var(--shelf-font);
+    text-align: center;
+  }
+
+  #tori-library .ts-music-credit[hidden] {
+    display: none;
+  }
+
+  #tori-library .ts-music-credit-line {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    column-gap: 6px;
+  }
+
+  #tori-library .ts-music-credit cite {
+    font-style: normal;
+  }
+
+  #tori-library .ts-music-credit a {
+    display: inline-grid;
+    min-height: 24px;
+    padding-inline: 2px;
+    place-items: center;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  #tori-library .ts-music-credit a:focus-visible {
+    outline: 2px solid #715135;
+    outline-offset: 1px;
+  }
+
+  #tori-library .ts-library-preview-card {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(16px, 4cqw, 30px);
+    box-sizing: border-box;
+    width: min(88%, 470px);
+    padding: clamp(9px, 2.5cqw, 17px) clamp(12px, 4cqw, 28px);
+    filter: drop-shadow(0 2px 1px #6f4e3040);
+  }
+
+  #tori-library .ts-library-preview-card:has(.ts-library-reading-options[hidden]) {
+    grid-template-columns: auto;
+  }
+
+  #tori-library .ts-library-preview-card::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #faebcd;
+    clip-path: polygon(1% 2%, 99% 0, 100% 96%, 97.7% 100%, .4% 99%, 0 3%);
+    content: "";
+  }
+
+  #tori-library .ts-library-preview-face {
+    position: relative;
+    width: clamp(103px, 37cqw, 205px);
+    aspect-ratio: var(--book-shape);
+  }
+
+  #tori-library .ts-library-preview-cover {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 1px #77583c50);
+    pointer-events: none;
+  }
+
+  #tori-library .ts-library-preview-title {
+    position: absolute;
+    top: 8.5%;
+    left: 50%;
+    width: 82%;
+    margin: 0;
+    color: #fff0cc;
+    font-family: var(--shelf-font);
+    font-size: clamp(14px, 3.55cqw, 26px);
+    font-weight: 400;
+    line-height: 1.06;
+    text-align: center;
+    text-shadow: 0 1px 0 #292c4a;
+    white-space: pre-line;
+    word-break: keep-all;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  #tori-library .ts-library-preview[data-book="momo"] .ts-library-preview-title {
+    color: #4a2e25;
+    text-shadow: 0 1px 0 #fff0d29c;
+  }
+
+  #tori-library .ts-library-close {
+    position: absolute;
+    top: 1px;
+    right: 1px;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    touch-action: manipulation;
+  }
+
+  #tori-library .ts-library-close > span {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    background: #e9cfa5;
+    clip-path: polygon(5% 1%, 98% 4%, 96% 97%, 1% 98%);
+    pointer-events: none;
+  }
+
+  #tori-library .ts-library-close > span::before,
+  #tori-library .ts-library-close > span::after {
+    position: absolute;
+    top: calc(50% - 1px);
+    left: calc(50% - 6px);
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: #684b38;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  #tori-library .ts-library-close > span::after { transform: rotate(-45deg); }
+
+  #tori-library .ts-library-open:not([hidden]) {
+    min-width: 86px;
+    min-height: 44px;
+    padding: 4px 12px;
+    border: 1px solid #a17c54;
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    background: #ebc889;
+    color: #4c3426;
+    font-family: var(--shelf-font);
+    font-size: clamp(17px, 3cqw, 22px);
+    font-weight: 400;
+    white-space: nowrap;
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #tori-library .ts-library-preview:not([hidden]) .ts-library-preview-face {
+      animation: ts-pull-book 180ms ease-out both;
+    }
+  }
+
+  @keyframes ts-pull-book {
+    from { opacity: .42; transform: translateY(8px) rotate(-3deg) scale(.92); }
+    to { opacity: 1; transform: none; }
+  }
+
+  #tori-library .ts-library-reader:not([hidden]) {
+    --previous-space: 52px;
+    display: grid;
+    justify-items: start;
+  }
+
+  #tori-library .ts-library-back {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    margin: 2px 0 3px 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: transparent;
+    touch-action: manipulation;
+  }
+
+  #tori-library .ts-library-back > span {
+    position: relative;
+    width: 30px;
+    height: 24px;
+    background: #e9cfa5;
+    clip-path: polygon(20% 0, 100% 0, 100% 100%, 20% 100%, 0 50%);
+    box-shadow: inset 0 -2px 0 #c3996e;
+    pointer-events: none;
+  }
+
+  #tori-library .ts-library-back > span::before {
+    position: absolute;
+    top: 7px;
+    left: 12px;
+    width: 8px;
+    height: 8px;
+    border: solid #6b4831;
+    border-width: 0 0 2px 2px;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  #tori-library .ts-library-reader > #tori-story {
+    grid-area: 2 / 1;
+  }
+
+  #tori-library .ts-audio-tools {
+    grid-area: 1 / 1;
+    display: flex;
+    justify-self: end;
+    align-self: start;
+    gap: 4px;
+    margin: 2px 4px 0 0;
+  }
+
+  #tori-library .ts-audio-tools:not(:has(> :not([hidden]))),
+  #tori-library :is(.ts-audio-toggle, .ts-audio-repeat, .ts-music-volume-control)[hidden] {
+    display: none;
+  }
+
+  #tori-library .ts-audio-tools:has(.ts-music-volume-control:not([hidden])) {
+    display: grid;
+    grid-template-areas: "sound music repeat";
+    grid-template-columns: auto minmax(56px, auto) 44px;
+    max-width: calc(100% - 52px);
+  }
+
+  #tori-library .ts-music-volume-control {
+    position: relative;
+    display: grid;
+    grid-area: music;
+    width: clamp(56px, 32cqw, 116px);
+    max-width: 100%;
+    height: 44px;
+    padding-inline: 5px;
+    border-radius: 5px;
+    background: #eddbb8;
+    color: #553a25;
+    font: 400 12px / 1.1 var(--shelf-font);
+    text-align: center;
+  }
+
+  #tori-library .ts-music-volume-label {
+    position: absolute;
+    inset: 2px 2px auto;
+    pointer-events: none;
+  }
+
+  #tori-library .ts-music-volume {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 44px;
+    height: 44px;
+    margin: 0;
+    accent-color: #4b6641;
+    cursor: pointer;
+  }
+
+  #tori-library .ts-music-volume:focus-visible {
+    outline: 2px solid #60452b;
+    outline-offset: 1px;
+    border-radius: 4px;
+  }
+
+  #tori-library :is(.ts-audio-toggle, .ts-audio-repeat) {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 10px;
+    isolation: isolate;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #553a25;
+    font: 400 16px / 1.1 var(--shelf-font);
+    text-align: center;
+    word-break: keep-all;
+    touch-action: manipulation;
+  }
+
+  #tori-library .ts-audio-repeat {
+    grid-area: repeat;
+    width: 44px;
+    padding: 0;
+  }
+
+  #tori-library .ts-audio-toggle {
+    grid-area: sound;
+  }
+
+  #tori-library .ts-audio-tools:has(.ts-music-volume-control:not([hidden])) .ts-audio-toggle {
+    width: 80px;
+    padding-inline: 4px;
+  }
+
+  #tori-library :is(.ts-audio-toggle, .ts-audio-repeat)::before {
+    position: absolute;
+    z-index: -1;
+    inset: 5px 1px;
+    background: #e9cfa5;
+    clip-path: polygon(5% 0, 98% 4%, 100% 92%, 94% 100%, 0 96%, 0 12%);
+    box-shadow: inset 0 -2px 0 #c3996e;
+    content: "";
+  }
+
+  #tori-library .ts-audio-toggle[aria-pressed="true"] {
+    color: #314829;
+  }
+
+  #tori-library .ts-audio-toggle[aria-pressed="true"]::before {
+    background: #dce2b8;
+    box-shadow: inset 0 -2px 0 #a2af79;
+  }
+
+  #tori-library .ts-audio-speaker {
+    position: relative;
+    width: 22px;
+    height: 19px;
+  }
+
+  #tori-library .ts-audio-speaker::before {
+    position: absolute;
+    inset: 1px 9px 1px 0;
+    background: currentColor;
+    clip-path: polygon(0 33%, 38% 33%, 100% 0, 100% 100%, 38% 67%, 0 67%);
+    content: "";
+  }
+
+  #tori-library .ts-audio-speaker::after {
+    position: absolute;
+    inset: 2px 1px 2px 12px;
+    border-inline-end: 2px solid currentColor;
+    border-radius: 0 100% 100% 0;
+    content: "";
+  }
+
+  #tori-library :is(.ts-library-book, .ts-library-back, .ts-library-close, .ts-library-open, .ts-audio-toggle, .ts-audio-repeat):focus-visible {
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px #886446;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #tori-library .ts-library-book { transition: transform 140ms ease-out; }
+    #tori-library .ts-library-book:hover { transform: translateY(-4px) rotate(-1deg); }
+    #tori-library .ts-library-book:active { transform: translateY(1px); }
+  }
+
+  #tori-story {
+    --paper-tray: #c8ad79;
+    --paper-rim: #decaa0;
+    --paper-highlight: #fff4d3;
+    --paper-shadow: #604a3c75;
+    --story-copy-size: calc(clamp(1.25rem, 4.05cqw, 1.8125rem) + .166667rem);
+    position: relative;
+    width: 100%;
+    padding-block-end: var(--previous-space);
+    container-type: inline-size;
+    container-name: tori-story;
+  }
+
+  #tori-story .ts-stage {
+    --next-height: clamp(44px, 7.5cqw, 55px);
+    --next-width: clamp(46px, 8cqw, 60px);
+    --next-right: max(7px, 3%);
+    --next-bottom: max(5px, 2.6%);
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: #7188b7;
+  }
+
+  #tori-story[data-stage="choice"] .ts-stage {
+    --choice-font: clamp(12px, 4.35cqw, 20px);
+    --choice-prompt-top: clamp(5px, 2cqw, 14px);
+    --choice-prompt-height: clamp(22px, 8cqw, 43px);
+    --choice-inset: max(6px, 3%);
+    --choice-next-inset: calc(var(--next-right) + var(--next-width) + 8px);
+    --choice-hint-height: calc(var(--choice-font) * 2.24 + 6px);
+    --choice-band: calc(var(--next-bottom) + max(var(--next-height), var(--choice-hint-height)) + 7px);
+  }
+
+  #tori-story .ts-story-caption:not([hidden]) {
+    --copy-top: 7%;
+    --copy-start: 5%;
+    --copy-limit: 58%;
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  #tori-story[data-story="bridge"] .ts-story-caption:not([hidden]) {
+    --copy-top: 7%;
+    --copy-limit: 71%;
+  }
+
+  #tori-story[data-story="plan"] .ts-story-caption:not([hidden]) {
+    --copy-top: 6%;
+    --copy-limit: 64%;
+  }
+
+  #tori-story[data-story="fruit"] .ts-story-caption:not([hidden]) {
+    --copy-top: 6%;
+  }
+
+  #tori-story[data-story="cargo-load"] .ts-story-caption:not([hidden]) {
+    --copy-top: 4%;
+    --copy-limit: 84%;
+  }
+
+  #tori-story.is-moon-finale .ts-story-caption:not([hidden]) {
+    --copy-top: 8%;
+    --copy-limit: 56%;
+  }
+
+  #tori-story.is-moon-finale[data-location="meadow"] .ts-stage::after {
+    position: absolute;
+    z-index: 0;
+    left: 45.5%;
+    top: 58%;
+    width: 7.5%;
+    height: 3.7%;
+    background: #f2d79e;
+    clip-path: polygon(8% 5%, 88% 0%, 100% 12%, 83% 24%, 53% 26%, 51% 39%, 76% 37%, 90% 48%, 70% 60%, 45% 58%, 43% 74%, 67% 72%, 79% 83%, 65% 100%, 27% 96%, 19% 85%, 36% 74%, 40% 58%, 10% 59%, 0% 47%, 17% 38%, 46% 39%, 48% 26%, 13% 26%, 4% 17%);
+    opacity: .82;
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-story .ts-story-copy {
+    position: absolute;
+    isolation: isolate;
+    top: var(--copy-top);
+    left: var(--copy-start);
+    width: max-content;
+    max-width: var(--copy-limit);
+    margin: 0;
+    color: #362a20;
+    font-family: "Tori Story", Nunito, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    font-size: var(--story-copy-size);
+    font-weight: 400;
+    line-height: 1.22;
+    white-space: pre-line;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    paint-order: stroke fill;
+    -webkit-text-stroke: 1.25px #fff5dd;
+    text-shadow: 0 0 .25em #fff5dd;
+  }
+
+  #tori-story .ts-story-copy::before {
+    position: absolute;
+    z-index: -1;
+    inset: -.3em -.35em;
+    background: radial-gradient(ellipse 52% 57% at 49% 50%, #fff1d6aa 27%, #fff1d675 54%, #fff1d62b 76%, #fff1d600 100%);
+    content: "";
+  }
+
+  #tori-story .ts-story-copy[hidden] { display: none; }
+
+  #tori-story .ts-story-dim {
+    filter: brightness(.79) saturate(.84);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #tori-story.is-page-turning .ts-stage::before {
+      position: absolute;
+      z-index: 6;
+      inset: 0;
+      background: #f7e9cb;
+      pointer-events: none;
+      animation: ts-turn-paper 250ms linear both;
+      content: "";
+    }
+  }
+
+  @keyframes ts-turn-paper {
+    0% { clip-path: polygon(100% 0, 100% 0, 100% 100%, 100% 100%); }
+    28% { clip-path: polygon(63% 0, 100% 0, 100% 100%, 43% 100%); }
+    48%, 52% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+    72% { clip-path: polygon(0 0, 57% 0, 37% 100%, 0 100%); }
+    100% { clip-path: polygon(0 0, 0 0, 0 100%, 0 100%); }
+  }
+
+  #tori-story .ts-backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #tori-story[data-stage="intro"] .ts-backdrop {
+    filter: brightness(.87) saturate(.86);
+    transition: filter 720ms ease-out;
+  }
+
+  #tori-story[data-stage="intro"].is-clearing .ts-backdrop {
+    filter: none;
+  }
+
+  #tori-story .ts-opening {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  #tori-story .ts-opening img {
+    position: absolute;
+    top: -1%;
+    width: 64%;
+    height: 102%;
+    object-fit: fill;
+    filter: drop-shadow(0 1px 1px #182b2340);
+  }
+
+  #tori-story .ts-curtain-left {
+    --wing-slide: -103%;
+    left: -.5%;
+  }
+
+  #tori-story .ts-curtain-right {
+    --wing-slide: 103%;
+    right: -.5%;
+  }
+
+  #tori-story .ts-opening.is-revealing img {
+    animation: ts-open-forest-wing 1500ms steps(15, end) both;
+  }
+
+  @keyframes ts-open-forest-wing {
+    from { transform: translateX(0); }
+    to { transform: translateX(var(--wing-slide)); }
+  }
+
+  #tori-story .ts-rain-cloud {
+    position: absolute;
+    left: var(--x, 53%);
+    top: var(--y, 13%);
+    width: var(--w, 53%);
+    height: auto;
+    transform: translate(-50%, -50%);
+    transition: transform 820ms ease-in-out;
+  }
+
+  #tori-story .ts-rain {
+    position: absolute;
+    inset: 0;
+    transition: opacity 400ms ease-out;
+  }
+
+  #tori-story .ts-rain.is-waiting-for-curtain {
+    visibility: hidden;
+  }
+
+  #tori-story .ts-rain.is-waiting-for-curtain > i {
+    animation: none;
+  }
+
+  #tori-story .ts-rain > i {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: max(3px, var(--w, .7cqw));
+    aspect-ratio: .5;
+    background: #b6c7e0;
+    clip-path: polygon(50% 0, 80% 35%, 100% 68%, 83% 90%, 50% 100%, 17% 90%, 0 67%, 20% 35%);
+    animation: ts-paper-rain 720ms ease-in calc(var(--delay, 0ms) + var(--rain-start, 0ms)) 2 both;
+  }
+
+  #tori-story .ts-rain > i:nth-child(3n) {
+    background: #cbd7e8;
+  }
+
+  #tori-story.is-clearing .ts-rain-cloud {
+    transform: translate(85%, -122%) rotate(4deg);
+  }
+
+  #tori-story.is-clearing .ts-rain {
+    opacity: 0;
+  }
+
+  @keyframes ts-paper-rain {
+    0% { opacity: 0; transform: translate(0, -1cqw) rotate(9deg); }
+    20%, 77% { opacity: .85; }
+    100% { opacity: 0; transform: translate(-.6cqw, 4cqw) rotate(9deg); }
+  }
+
+  #tori-story[data-stage="wind"] .ts-wind-rain > i {
+    animation-timing-function: steps(7, end);
+  }
+
+  #tori-story .ts-wind-gusts {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  #tori-story .ts-wind-gusts > i {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w, 13%);
+    height: clamp(3px, 1.15cqw, 8px);
+    background: #e9efd9;
+    clip-path: polygon(0 63%, 14% 28%, 36% 16%, 57% 21%, 79% 42%, 100% 66%, 81% 57%, 56% 47%, 35% 42%, 14% 48%);
+    animation: ts-cutscene-gust 1000ms steps(10, end) var(--delay, 0ms) both;
+  }
+
+  @keyframes ts-cutscene-gust {
+    0% { opacity: 0; transform: translate(-9cqw, 1.1cqw) rotate(-9deg); }
+    20%, 65% { opacity: .71; }
+    100% { opacity: 0; transform: translate(12cqw, -2.5cqw) rotate(-9deg); }
+  }
+
+  #tori-story .ts-rabbit {
+    position: absolute;
+    z-index: 2;
+    left: var(--x, 16%);
+    top: var(--y, 84%);
+    width: var(--w, 16%);
+    height: auto;
+    transform: translate(-50%, -100%);
+    transform-origin: center bottom;
+  }
+
+  #tori-story .ts-tray {
+    position: absolute;
+    z-index: 3;
+    left: 50%;
+    bottom: 3%;
+    display: flex;
+    width: max-content;
+    max-width: 100%;
+    gap: clamp(0px, (100cqw - 288px) / 30, 7px);
+    align-items: center;
+    padding-inline: clamp(0px, (100cqw - 264px) / 2, 9px);
+    transform: translateX(-50%);
+  }
+
+  #tori-story[data-stage="bridge"] .ts-tray {
+    left: auto;
+    right: 7%;
+    bottom: 2%;
+    gap: clamp(2px, 1cqw, 8px);
+    padding-inline: clamp(7px, 2cqw, 11px);
+    transform: none;
+  }
+
+  #tori-story .ts-tray::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--paper-tray);
+    clip-path: polygon(4% 13%, 12% 4%, 68% 0%, 93% 7%, 99% 24%, 100% 70%, 96% 92%, 77% 99%, 18% 97%, 5% 89%, 0 67%, 1% 37%);
+    content: "";
+  }
+
+  #tori-story .ts-tray.is-empty,
+  #tori-story .ts-tray:not(:has(button:not(:disabled))),
+  #tori-story .ts-piece:disabled {
+    visibility: hidden;
+  }
+
+  #tori-story img {
+    display: block;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  #tori-story button {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    touch-action: manipulation;
+  }
+
+  #tori-story button:focus-visible {
+    outline-offset: 1px;
+  }
+
+  #tori-story .ts-intro-skip {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  #tori-story .ts-intro-skip:focus-visible {
+    outline-offset: -4px;
+  }
+
+  #tori-story :is(.ts-choice-prompt, .ts-choice-hint, .ts-choice-name) {
+    color: #3f2c1e;
+    font: 400 var(--choice-font) / 1.12 var(--shelf-font);
+    text-align: center;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  #tori-story :is(.ts-choice-prompt, .ts-choice-hint) {
+    position: absolute;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  #tori-story :is(.ts-choice-prompt, .ts-choice-hint)[hidden] {
+    display: none;
+  }
+
+  #tori-story .ts-choice-prompt {
+    top: var(--choice-prompt-top);
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 10px);
+    min-height: var(--choice-prompt-height);
+    padding-inline: .5em;
+    border-radius: 5px 4px 6px 3px;
+    background: #fff0cef5;
+    box-shadow: 0 2px 0 #74563f70;
+    font-size: clamp(15px, 5.6cqw, 30px);
+    transform: translateX(-50%);
+  }
+
+  #tori-story .ts-choice-hint {
+    right: var(--choice-next-inset);
+    bottom: var(--next-bottom);
+    left: var(--choice-inset);
+    height: var(--choice-hint-height);
+    padding: 3px .4em;
+    border-radius: 4px 5px 3px 5px;
+  }
+
+  #tori-story .ts-choice-hint:not(:empty) {
+    background: #fff0cfee;
+    box-shadow: 0 1px 0 #74563f65;
+  }
+
+  #tori-story .ts-choices:not([hidden]) {
+    position: absolute;
+    z-index: 5;
+    inset-inline: 9%;
+    bottom: var(--choice-band);
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(7px, 3cqw, 26px);
+    pointer-events: none;
+  }
+
+  #tori-story .ts-choice {
+    position: relative;
+    isolation: isolate;
+    width: min(38cqw, 246px);
+    height: clamp(44px, 23cqw, 142px);
+    grid-template-rows: minmax(0, 1fr);
+    padding: clamp(3px, 1.4cqw, 11px);
+    border-radius: 4px;
+    background: #eddbb6;
+    box-shadow: 0 2px 0 #876a50, 1px 3px 3px #392d385c;
+    pointer-events: auto;
+  }
+
+  #tori-story .ts-choice img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+  }
+
+  #tori-story .ts-choice-name {
+    position: absolute;
+    bottom: clamp(3px, 1.3cqw, 10px);
+    left: 50%;
+    width: max-content;
+    max-width: calc(100% - 8px);
+    padding: .08em .4em;
+    border-radius: 3px;
+    background: #f8e8c8;
+    box-shadow: 0 1px 0 #79563c55;
+    font-size: clamp(12px, 4.5cqw, 23px);
+    transform: translateX(-50%);
+  }
+
+  #tori-story[data-story="location"] .ts-choices:not([hidden]) {
+    top: calc(var(--choice-prompt-top) + var(--choice-prompt-height) + 5px);
+    bottom: auto;
+  }
+
+  #tori-story[data-story="location"] .ts-choice {
+    height: clamp(44px, 18cqw, 126px);
+  }
+
+  #tori-story[data-story="location"] .ts-choice img {
+    object-fit: cover;
+    object-position: center 24%;
+    object-view-box: inset(0 5% 19% 5%);
+  }
+
+  #tori-story[data-story="produce"] .ts-choices:not([hidden]) {
+    left: 31%;
+    right: var(--choice-inset);
+    gap: clamp(5px, 1.9cqw, 16px);
+  }
+
+  #tori-story[data-story="produce"] .ts-choice {
+    width: min(24cqw, 142px);
+    height: clamp(48px, 23cqw, 132px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1px;
+  }
+
+  #tori-story[data-story="produce"] .ts-choice-name {
+    position: static;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+  }
+
+  #tori-story .ts-produce-pouch {
+    position: relative;
+    display: block;
+    isolation: isolate;
+    aspect-ratio: .95;
+    pointer-events: none;
+  }
+
+  #tori-story .ts-choice-produce .ts-produce-pouch {
+    height: 100%;
+    max-width: 100%;
+    min-height: 0;
+  }
+
+  #tori-story .ts-produce-pouch .ts-produce-bag {
+    position: absolute;
+    z-index: -1;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 77%;
+    object-fit: fill;
+  }
+
+  #tori-story .ts-produce-pouch .ts-produce-icon {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 16%;
+    width: 68%;
+    height: 55%;
+    object-fit: contain;
+    clip-path: polygon(0 0, 100% 0, 100% 73%, 75% 76%, 50% 77%, 25% 76%, 0 73%);
+  }
+
+  #tori-story .ts-produce-pouch:has(.ts-produce-icon-extra) .ts-produce-icon {
+    left: 10%;
+    width: 54%;
+  }
+
+  #tori-story .ts-produce-pouch:has(.ts-produce-icon-extra) .ts-produce-icon-extra {
+    z-index: 0;
+    top: 3%;
+    left: 40%;
+    height: 49%;
+  }
+
+  #tori-story .ts-produce-pouch:not(:has(.ts-produce-bag))::before,
+  #tori-story .ts-produce-pouch:not(:has(.ts-produce-bag))::after {
+    position: absolute;
+    inset: 23% 0 0;
+    content: "";
+  }
+
+  #tori-story .ts-produce-pouch:not(:has(.ts-produce-bag))::before {
+    background: #ac7952;
+    clip-path: polygon(5% 7%, 32% 1%, 66% 2%, 96% 8%, 87% 91%, 73% 99%, 26% 99%, 12% 90%);
+  }
+
+  #tori-story .ts-produce-pouch:not(:has(.ts-produce-bag))::after {
+    z-index: 2;
+    background: #dbaf7e;
+    clip-path: polygon(5% 14%, 25% 25%, 48% 24%, 69% 27%, 96% 14%, 87% 91%, 73% 99%, 26% 99%, 12% 90%);
+  }
+
+  #tori-story[data-story="material"] .ts-choice img {
+    object-view-box: inset(17% 13% 14% 13%);
+  }
+
+  #tori-story .ts-choice[aria-pressed="true"] {
+    --choice-confirmation: #31543c;
+    --choice-badge: clamp(24px, 6.3cqw, 40px);
+    --choice-badge-top: -3px;
+    --choice-badge-right: -2px;
+    z-index: 1;
+    background: #fff1cd;
+    box-shadow: inset 0 0 0 clamp(3px, .62cqw, 5px) var(--choice-confirmation), 0 2px 0 #274533, 1px 3px 3px #392d385c;
+  }
+
+  #tori-story .ts-choice[aria-pressed="true"]::before,
+  #tori-story .ts-choice[aria-pressed="true"]::after {
+    position: absolute;
+    box-sizing: border-box;
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-story .ts-choice[aria-pressed="true"]::after {
+    z-index: 1;
+    top: var(--choice-badge-top);
+    right: var(--choice-badge-right);
+    width: var(--choice-badge);
+    height: var(--choice-badge);
+    border: 2px solid #fff5d8;
+    border-radius: 50%;
+    background: var(--choice-confirmation);
+    box-shadow: 0 1px 1px #30412d72;
+  }
+
+  #tori-story .ts-choice[aria-pressed="true"]::before {
+    z-index: 2;
+    top: calc(var(--choice-badge-top) + var(--choice-badge) * .33);
+    right: calc(var(--choice-badge-right) + var(--choice-badge) * .25);
+    width: calc(var(--choice-badge) * .50);
+    height: calc(var(--choice-badge) * .27);
+    border: solid #fff5d8;
+    border-width: 0 0 clamp(2px, .59cqw, 4px) clamp(2px, .59cqw, 4px);
+    transform: rotate(-45deg);
+  }
+
+  #tori-story .ts-choice:focus-visible {
+    outline: 3px solid #614422;
+    outline-offset: 3px;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #tori-story .ts-choice { transition: transform 140ms ease-out; }
+    #tori-story .ts-choice:hover { transform: translateY(-3px); }
+    #tori-story .ts-choice:active { transform: translateY(1px); }
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page) {
+    position: absolute;
+    bottom: max(5px, 2.6%);
+    width: clamp(46px, 8cqw, 60px);
+    height: clamp(44px, 7.5cqw, 55px);
+    border-radius: 5px;
+    pointer-events: auto;
+  }
+
+  #tori-story .ts-next-page {
+    right: var(--next-right);
+    bottom: var(--next-bottom);
+    width: var(--next-width);
+    height: var(--next-height);
+  }
+
+  #tori-story .ts-prev-page {
+    --page-direction: -1;
+    bottom: 4px;
+    left: 4px;
+    width: 44px;
+    height: 44px;
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page)[hidden] {
+    display: none;
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page):focus-visible {
+    box-shadow: 0 0 0 2px #715337;
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page) > span {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 1px 0 #aa855f7a);
+    pointer-events: none;
+    transform: scaleX(var(--page-direction, 1));
+    transition: transform 140ms ease-out;
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page) > span::before {
+    position: absolute;
+    inset: 0;
+    background: #edcfa0;
+    clip-path: polygon(9% 15%, 72% 15%, 91% 35%, 91% 88%, 9% 88%);
+    content: "";
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page) i {
+    position: absolute;
+    left: 72%;
+    top: 15%;
+    width: 19%;
+    height: 20%;
+    background: #fff5de;
+    clip-path: polygon(0 0, 100% 100%, 0 100%);
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page) > span::after {
+    position: absolute;
+    left: 39%;
+    top: 40%;
+    width: 10px;
+    height: 10px;
+    border: solid #694a30;
+    border-width: 2px 2px 0 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    #tori-story :is(.ts-next-page, .ts-prev-page):not(:disabled):hover > span {
+      transform: translateY(-2px) scaleX(var(--page-direction, 1));
+    }
+  }
+
+  #tori-story :is(.ts-next-page, .ts-prev-page):not(:disabled):active > span {
+    transform: translateY(1px) scaleX(var(--page-direction, 1));
+  }
+
+  #tori-story .ts-replay-book {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: clamp(5px, 1.2cqw, 9px);
+    width: clamp(48px, 9cqw, 66px);
+    height: clamp(44px, 7cqw, 52px);
+    border-radius: 8px;
+    transform: translateX(-50%);
+  }
+
+  #tori-story.is-moon-finale .ts-replay-book {
+    left: 48.8%;
+    bottom: max(4px, 1.5%);
+  }
+
+  #tori-story .ts-replay-book img {
+    width: 86%;
+    height: 88%;
+    object-fit: contain;
+    filter: drop-shadow(0 1px 1px #2a3c305c);
+    transition: transform 140ms ease-out;
+  }
+
+  #tori-story .ts-replay-book:focus-visible {
+    box-shadow: 0 0 0 2px var(--paper-highlight);
+  }
+
+  #tori-story .ts-replay-book:focus-visible img {
+    transform: translateY(-2px) rotate(-2deg);
+  }
+
+  @media (hover: hover) {
+    #tori-story .ts-replay-book:hover img {
+      transform: translateY(-2px) rotate(-2deg);
+    }
+  }
+
+  #tori-story .ts-replay-book:active img {
+    transform: translateY(1px) scale(.97);
+  }
+
+  #tori-story .ts-piece {
+    width: clamp(44px, 9.2cqw, 66px);
+    height: clamp(44px, 8.2cqw, 56px);
+  }
+
+  #tori-story .ts-piece img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    transition: transform 150ms ease, filter 150ms ease;
+  }
+
+  #tori-story[data-stage="flags"] .ts-piece {
+    position: relative;
+  }
+
+  #tori-story[data-stage="flags"] .ts-piece img {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 90%;
+    filter: drop-shadow(0 1px 0 #664b3838);
+  }
+
+  #tori-story[data-stage="bridge"] .ts-piece {
+    width: clamp(54px, 12.4cqw, 88px);
+    height: clamp(46px, 8.8cqw, 62px);
+  }
+
+  #tori-story[data-stage="bridge"] .ts-piece img {
+    width: 96%;
+    height: 96%;
+  }
+
+  #tori-story[data-stage="bridge"] .ts-piece[data-kind="small_stone"] img {
+    width: 82%;
+  }
+
+  #tori-story[data-stage="bridge"][data-material="wood"] .ts-piece[data-kind="short_plank"] img {
+    width: 60%;
+  }
+
+  #tori-story[data-stage="fruit"] .ts-piece img {
+    width: 76%;
+    height: 76%;
+  }
+
+  #tori-story .ts-tray.is-cued .ts-piece:not(:disabled) img,
+  #tori-story .ts-piece:is(.is-demonstrating, [aria-pressed="true"]) img {
+    filter: drop-shadow(0 3px 0 var(--paper-shadow));
+    transform: translateY(-5px) rotate(-4deg) scale(1.07);
+  }
+
+  #tori-story .ts-targets,
+  #tori-story .ts-finale,
+  #tori-story .ts-effects {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  #tori-story .ts-targets {
+    z-index: 1;
+  }
+
+  #tori-story .ts-finale,
+  #tori-story .ts-effects {
+    z-index: 4;
+  }
+
+  #tori-story .ts-rabbit[hidden],
+  #tori-story .ts-targets[hidden] {
+    display: none;
+  }
+
+  #tori-story .ts-cart-front,
+  #tori-story .ts-wind-cart-front {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #tori-story .ts-cart-front {
+    z-index: 1;
+    clip-path: polygon(70.05% 40.15%, 79.4% 41.15%, 81.4% 38.8%, 81.25% 44.3%, 79.45% 46.45%, 70% 45.9%);
+  }
+
+  #tori-story .ts-wind-cart-front {
+    clip-path: polygon(45.25% 57.1%, 63.75% 58.9%, 66.86% 54.15%, 66.86% 64.1%, 63.9% 68.4%, 45.25% 67%);
+  }
+
+  #tori-story[data-stage="lights"].is-path-lit .ts-stage::after {
+    position: absolute;
+    z-index: 0;
+    left: 19%;
+    top: 50%;
+    width: 74%;
+    height: 22%;
+    background: #ffe0a549;
+    clip-path: polygon(0 86%, 10% 61%, 32% 48%, 57% 45%, 77% 31%, 100% 0, 92% 46%, 77% 71%, 59% 79%, 37% 81%, 19% 97%);
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-story:is([data-stage="lantern-walk"], [data-stage="lights"], [data-stage="story"][data-story="lights"]) .ts-backdrop {
+    filter: brightness(var(--forest-light, .75)) saturate(.9);
+  }
+
+  #tori-story[data-stage="lights"].is-path-lit {
+    --forest-light: .85;
+  }
+
+  #tori-story:is([data-stage="lantern-walk"], [data-stage="story"][data-story="lights"]) .ts-towing-rig {
+    filter: brightness(.86) saturate(.92);
+  }
+
+  #tori-story[data-stage="lantern-walk"] .ts-walk-lantern {
+    --walk-lantern-lit: brightness(1.08) drop-shadow(0 0 .65cqw #ffdd9e49);
+    position: absolute;
+    isolation: isolate;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    transform: translate(-50%, -100%);
+  }
+
+  #tori-story[data-stage="lantern-walk"] .ts-walk-lantern::before {
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    bottom: -11%;
+    width: 174%;
+    height: 32%;
+    background: #ffe0a5;
+    clip-path: polygon(0 54%, 8% 31%, 26% 13%, 49% 5%, 70% 12%, 88% 27%, 100% 48%, 94% 69%, 77% 88%, 52% 98%, 29% 94%, 12% 77%);
+    opacity: .23;
+    transform: translateX(-50%) rotate(-4deg);
+    content: "";
+  }
+
+  #tori-story[data-stage="lantern-walk"] .ts-walk-lantern img {
+    width: 100%;
+    height: auto;
+    filter: var(--walk-lantern-lit);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    #tori-story[data-stage="lantern-walk"] .ts-walk-lantern::before {
+      animation: ts-walk-paper-light 300ms steps(3, end) var(--light-delay, 0ms) both;
+    }
+
+    #tori-story[data-stage="lantern-walk"] .ts-walk-lantern img {
+      animation: ts-walk-lantern-on 300ms steps(3, end) var(--light-delay, 0ms) both;
+    }
+  }
+
+  @keyframes ts-walk-paper-light {
+    from { opacity: 0; }
+    to { opacity: .23; }
+  }
+
+  @keyframes ts-walk-lantern-on {
+    from { filter: brightness(.73) drop-shadow(0 0 0 transparent); }
+    to { filter: var(--walk-lantern-lit); }
+  }
+
+  #tori-story .ts-target {
+    position: absolute;
+    isolation: isolate;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: max(44px, 10cqw);
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+  }
+
+  #tori-story .ts-target-base,
+  #tori-story .ts-target-mark,
+  #tori-story .ts-deposit,
+  #tori-story .ts-plate-guides {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  #tori-story .ts-target-base {
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  #tori-story .ts-target-mark {
+    left: 50%;
+    top: 59%;
+    width: 34%;
+    height: 38%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  #tori-story[data-stage="flags"] .ts-target-mark {
+    top: 62%;
+    width: 43%;
+    height: 47%;
+    filter: drop-shadow(0 0.7px 0.4px #5a3b2870);
+  }
+
+  #tori-story .ts-deposit,
+  #tori-story .ts-plate-guides {
+    inset: 0;
+  }
+
+  #tori-story .ts-deposit img,
+  #tori-story .ts-plate-guides img {
+    position: absolute;
+    left: 32%;
+    top: 45%;
+    width: 33%;
+    height: 49%;
+    object-fit: contain;
+    transform: translate(-50%, -50%);
+  }
+
+  #tori-story .ts-deposit img:nth-child(2),
+  #tori-story .ts-plate-guides img:nth-child(2) {
+    left: 68%;
+  }
+
+  #tori-story .ts-target[data-kind="basket"] .ts-deposit img {
+    top: 29%;
+    transform: translate(-50%, -50%) rotate(-9deg);
+  }
+
+  #tori-story .ts-target[data-kind="basket"] .ts-deposit img:nth-child(2) {
+    transform: translate(-50%, -50%) rotate(9deg);
+  }
+
+  #tori-story .ts-target[data-kind="lantern"] .ts-target-base,
+  #tori-story .ts-target[data-kind="lantern"] .ts-deposit img {
+    top: 50%;
+    width: 62%;
+    height: 100%;
+  }
+
+  #tori-story .ts-target[data-kind="lantern"] .ts-target-base {
+    filter: brightness(.79) saturate(.84);
+  }
+
+  #tori-story .ts-target[data-kind="lantern"]:not([data-count="0"]) .ts-target-base {
+    opacity: 0;
+  }
+
+  #tori-story .ts-target[data-kind="lantern"][data-count="1"] .ts-deposit img {
+    left: 50%;
+  }
+
+  #tori-story .ts-target[data-kind="lantern"][data-complete] .ts-deposit img {
+    filter: brightness(1.08) drop-shadow(0 1px 0 #8d6b4580);
+  }
+
+  #tori-story .ts-target[data-kind="plate"] .ts-deposit img,
+  #tori-story .ts-plate-guides img {
+    top: 43%;
+  }
+
+  #tori-story .ts-plate-guides img {
+    filter: grayscale(1);
+    opacity: .26;
+  }
+
+  #tori-story .ts-target[data-kind="plate"][data-count="1"] .ts-plate-guides img:first-child,
+  #tori-story .ts-target[data-kind="plate"][data-complete] .ts-plate-guides {
+    visibility: hidden;
+  }
+
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]) {
+    height: max(44px, 8cqw);
+  }
+
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]) .ts-target-mark {
+    opacity: 0;
+  }
+
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]):not([data-complete])::before,
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]):not([data-complete])::after {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(100%, var(--stone-art-w, 100%));
+    height: 100%;
+    transform: translate(-50%, -50%);
+    mask: var(--mask) center / contain no-repeat;
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]):not([data-complete])::before {
+    background: var(--paper-rim);
+    transform: translate(-50%, -50%) scale(1.04, 1.09);
+  }
+
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]):not([data-complete])::after {
+    background: var(--slot-color, #596e9d);
+  }
+
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]) .ts-deposit img {
+    left: 50%;
+    top: 50%;
+    width: min(100%, var(--stone-art-w, 100%));
+    height: 100%;
+  }
+
+  #tori-story .ts-target:is(.is-cued, .is-demonstrating) {
+    --paper-rim: var(--paper-highlight);
+  }
+
+  #tori-story .ts-target:is(.is-cued, .is-demonstrating) .ts-target-base,
+  #tori-story .ts-target:is(.is-cued, .is-demonstrating) .ts-deposit img {
+    filter: drop-shadow(0 0 2px var(--paper-highlight)) drop-shadow(0 0 1px var(--paper-highlight));
+  }
+
+  #tori-story .ts-target:is([data-kind="stone"], [data-kind="plank"], [data-kind="mat"], [data-kind="corner"]):is(.is-cued, .is-demonstrating):not([data-complete])::after {
+    background: var(--slot-highlight, #7187b4);
+  }
+
+  #tori-story .ts-target[data-kind="plank"] {
+    --slot-color: #766d5f;
+    --slot-highlight: #99816b;
+    height: max(44px, 11cqw);
+  }
+
+  #tori-story .ts-target[data-kind="plank"]:not([data-complete])::before,
+  #tori-story .ts-target[data-kind="plank"]:not([data-complete])::after,
+  #tori-story .ts-target[data-kind="plank"] .ts-deposit img {
+    left: calc(50% + var(--plank-offset, 0px));
+    width: 11cqw;
+    height: var(--stone-art-w);
+    mask-size: 100% 100%;
+    object-fit: fill;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+
+  #tori-story .ts-target[data-kind="plank"]:not([data-complete])::before {
+    transform: translate(-50%, -50%) rotate(90deg) scale(1.04, 1.09);
+  }
+
+  #tori-story .ts-target[data-kind="mat"] {
+    --slot-color: #898c64;
+    --slot-highlight: #a3a27b;
+    height: max(44px, 18.3cqw);
+  }
+
+  #tori-story .ts-target[data-kind="mat"]:not([data-complete])::before,
+  #tori-story .ts-target[data-kind="mat"]:not([data-complete])::after,
+  #tori-story .ts-target[data-kind="mat"] .ts-deposit img {
+    height: 18.3cqw;
+  }
+
+  #tori-story .ts-target[data-kind="corner"] {
+    --slot-color: #786d88;
+    --slot-highlight: #9c89a7;
+  }
+
+  #tori-story[data-stage="setup"][data-location="hill"] .ts-tray {
+    inset-inline: auto 2%;
+    bottom: 2%;
+    padding-inline: 1.3cqw;
+    transform: none;
+  }
+
+  #tori-story[data-stage="setup"][data-location="hill"] .ts-piece:is(:disabled, .ts-piece:not(:disabled) ~ .ts-piece) {
+    display: none;
+  }
+
+  #tori-story .ts-target[data-kind="cart"] {
+    height: max(44px, 16cqw);
+  }
+
+  #tori-story .ts-target[data-kind="cart"] .ts-deposit img {
+    left: var(--cargo-x, 26%);
+    top: calc(var(--cargo-row, 17%) + var(--cargo-slope, 0%));
+    width: 26%;
+    height: 37%;
+  }
+
+  #tori-story .ts-target[data-kind="cart"] .ts-deposit img:nth-child(3n + 2) {
+    --cargo-x: 53%;
+    --cargo-slope: 8%;
+  }
+
+  #tori-story .ts-target[data-kind="cart"] .ts-deposit img:nth-child(3n) {
+    --cargo-x: 80%;
+    --cargo-slope: 16%;
+  }
+
+  #tori-story .ts-target[data-kind="cart"] .ts-deposit img:nth-child(n + 4) {
+    --cargo-row: 46%;
+  }
+
+  #tori-story .ts-target[data-kind="cart"]:is(.is-cued, .is-demonstrating):not([data-complete])::before {
+    position: absolute;
+    inset: 13% 3% 25%;
+    border: max(1px, .28cqw) solid var(--paper-highlight);
+    border-radius: 35% 29% 34% 31%;
+    pointer-events: none;
+    content: "";
+  }
+
+  #tori-story .ts-party-string {
+    position: absolute;
+    left: 23%;
+    top: 19%;
+    width: 56%;
+    height: 7%;
+    border-bottom: max(1px, .23cqw) solid #d1b585;
+    border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  }
+
+  #tori-story .ts-party-string::before,
+  #tori-story .ts-party-string::after {
+    position: absolute;
+    top: 0;
+    width: max(1px, .18cqw);
+    height: 53%;
+    background: #d1b585;
+    content: "";
+  }
+
+  #tori-story .ts-party-string::before { left: 0; }
+  #tori-story .ts-party-string::after { right: 0; }
+
+  #tori-story .ts-party-string.ts-low-angle-string {
+    left: 26.8%;
+    top: 21.7%;
+    width: 55.3%;
+    height: 4.6%;
+    transform: rotate(-6deg);
+  }
+
+  #tori-story .ts-low-angle-string::before,
+  #tori-story .ts-low-angle-string::after {
+    height: 70%;
+  }
+
+  #tori-story .ts-celebration-item,
+  #tori-story .ts-bridge-prop {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: auto;
+    transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
+  }
+
+  #tori-story .ts-towing-rig {
+    isolation: isolate;
+    aspect-ratio: var(--rig-ratio, 2);
+    pointer-events: none;
+  }
+
+  #tori-story .ts-finale .ts-celebration-item {
+    filter: drop-shadow(0 0.7px 0.5px #3b322c80);
+  }
+
+  #tori-story :is(.ts-sr-only, .ts-choice-label) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  @container tori-story (max-width: 380px) {
+    #tori-story[data-story] .ts-story-caption:not([hidden]) {
+      --copy-top: 3%;
+      --copy-limit: 88%;
+    }
+
+    #tori-story[data-story] .ts-story-copy {
+      line-height: 1.16;
+    }
+
+    #tori-story:is([data-story="plan"], [data-story="bridge"]) .ts-story-caption:not([hidden]) {
+      --copy-start: 4%;
+      --copy-limit: 92%;
+    }
+
+    #tori-story[data-story="bridge"] .ts-story-copy {
+      font-size: min(var(--story-copy-size), 7.38cqw);
+      line-height: 1.12;
+    }
+
+    #tori-story[data-story="fruit"] .ts-story-caption:not([hidden]) {
+      --copy-top: 1.3%;
+      --copy-start: 4%;
+      --copy-limit: 90%;
+    }
+
+    #tori-story[data-story="fruit"] .ts-story-copy {
+      line-height: 1.08;
+    }
+
+    #tori-story[data-stage="story"][data-story="bridge"] .ts-rabbit {
+      top: calc(var(--y, 84%) + 5.5%);
+    }
+
+    #tori-story.is-moon-finale .ts-story-caption:not([hidden]) {
+      --copy-top: 1%;
+      --copy-limit: 60%;
+    }
+
+    #tori-story.is-moon-finale .ts-story-copy {
+      font-size: min(var(--story-copy-size), 7.68cqw);
+      line-height: 1.04;
+    }
+
+    #tori-story.is-moon-finale .ts-replay-book img {
+      width: 68%;
+    }
+
+    #tori-story[data-stage="fruit"] .ts-target {
+      top: min(var(--y), 100% - 69px);
+    }
+
+    #tori-story[data-stage="fruit"] .ts-tray {
+      bottom: 1px;
+    }
+  }
+
+  @container tori-story (max-width: 220px) {
+    #tori-story[data-story="produce"] .ts-choice-prompt {
+      font-size: 14px;
+    }
+
+    #tori-story[data-story="produce"] .ts-choices:not([hidden]) {
+      left: 20%;
+    }
+
+    #tori-story[data-story="produce"] .ts-choice {
+      height: 44px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #tori-story .ts-opening.is-revealing img {
+      animation: none;
+      transform: translateX(var(--wing-slide));
+    }
+
+    #tori-story[data-stage="intro"] .ts-backdrop,
+    #tori-story .ts-rain-cloud,
+    #tori-story .ts-rain,
+    #tori-story .ts-piece img {
+      transition: none;
+    }
+
+    #tori-story .ts-rain > i {
+      animation: none;
+      opacity: .78;
+    }
+
+    #tori-story .ts-wind-gusts > i {
+      animation: none;
+      opacity: .45;
+      transform: rotate(-9deg);
+    }
+
+    #tori-story .ts-replay-book img,
+    #tori-story .ts-replay-book:is(:hover, :active, :focus-visible) img {
+      transform: none;
+      transition: none;
+    }
+
+    #tori-story :is(.ts-next-page, .ts-prev-page) > span,
+    #tori-story :is(.ts-next-page, .ts-prev-page):not(:disabled):active > span {
+      transform: scaleX(var(--page-direction, 1));
+      transition: none;
+    }
+  }

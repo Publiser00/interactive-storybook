@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ko" data-visualize-standalone>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com https://persistent.oaistatic.com/plugins/visualize/charts/; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>선택하며 배우는 인터랙티브 동화</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+
+<style>
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+body { height: 100vh; height: 100dvh; padding: 0; }
+#codex-visualization { display: block; width: 100%; height: 100% !important; border: 0; }
+</style>
+
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style id="storybook-device-host">
+html, body { width:100%; height:100%; margin:0; overflow:hidden; }
+body { min-height:100vh; min-height:100dvh; }
+#codex-visualization { position:fixed; inset:0; display:block; width:100%; height:100% !important; max-width:none; border:0; }
+#storybook-device-fullscreen, #storybook-device-landscape {
+  box-sizing:border-box; min-width:44px; min-height:44px; margin:0;
+  border:1px solid #867354; border-radius:8px; background:#fff5df; color:#4a4938;
+  font:600 16px/1.4 system-ui,sans-serif; cursor:pointer; touch-action:manipulation;
+}
+#storybook-device-fullscreen {
+  position:fixed; z-index:2147483002; top:max(6px, env(safe-area-inset-top, 0px));
+  right:max(6px, env(safe-area-inset-right, 0px)); width:44px; height:44px; padding:9px;
+  box-shadow:0 2px 4px #3c301c26;
+}
+#storybook-device-fullscreen svg { display:block; width:24px; height:24px; }
+#storybook-device-fullscreen[data-book-frame="true"] { border-color:transparent; background:transparent; color:var(--storybook-host-ink, #fff0cd); box-shadow:none; }
+#storybook-device-fullscreen .storybook-device-exit { display:none; }
+#storybook-device-fullscreen[aria-pressed="true"] .storybook-device-enter { display:none; }
+#storybook-device-fullscreen[aria-pressed="true"] .storybook-device-exit { display:block; }
+#storybook-device-fullscreen:focus-visible, #storybook-device-landscape:focus-visible { outline:3px solid #365d73; outline-offset:3px; }
+#storybook-device-orientation {
+  position:fixed; z-index:2147483001; inset:0; box-sizing:border-box;
+  display:grid; align-content:center; justify-items:center; gap:16px; text-align:center;
+  padding:max(24px, env(safe-area-inset-top, 0px)) max(24px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(24px, env(safe-area-inset-left, 0px));
+  background:#f5ead9fa; color:#454837; font:400 17px/1.6 system-ui,sans-serif;
+}
+#storybook-device-orientation svg { width:76px; height:76px; color:#61765a; }
+#storybook-device-orientation p { max-width:22em; margin:0; }
+#storybook-device-orientation strong { display:block; font-size:22px; }
+#storybook-device-landscape { padding:10px 22px; }
+#storybook-device-notice {
+  position:fixed; z-index:2147483003; box-sizing:border-box;
+  left:50%; bottom:max(12px, env(safe-area-inset-bottom, 0px)); transform:translateX(-50%);
+  width:max-content; max-width:calc(100vw - 32px); margin:0; padding:12px 16px;
+  border:1px solid #9a8666; border-radius:8px; background:#fff5e5; color:#473f33;
+  box-shadow:0 2px 7px #3b301d33; font:400 15px/1.5 system-ui,sans-serif; pointer-events:none;
+}
+#storybook-device-orientation[hidden], #storybook-device-notice[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<iframe id="codex-visualization" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" title="인터랙티브 동화책" allowfullscreen allow="fullscreen" data-srcdoc="@@frame[reader.html]@@"></iframe>
+
+<script>@@text[host.js]@@</script>
+
+<button id="storybook-device-fullscreen" type="button" aria-label="전체화면으로 보기" aria-pressed="false" title="전체화면으로 보기">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <path class="storybook-device-enter" d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>
+    <path class="storybook-device-exit" d="M3 8h5V3m8 0v5h5M8 21v-5H3m13 5v-5h5"/>
+  </svg>
+</button>
+<section id="storybook-device-orientation" aria-label="가로 화면 안내" hidden>
+  <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    <rect x="13" y="25" width="54" height="32" rx="5"/><path d="M59 36v10M26 15a27 27 0 0 1 35 0m-1-9 2 10-10 1"/>
+  </svg>
+  <p><strong>기기를 가로로 돌려 주세요</strong>그림과 활동을 더 넓게 볼 수 있어요.</p>
+  <button id="storybook-device-landscape" type="button">가로로 보기</button>
+</section>
+<p id="storybook-device-notice" role="status" aria-live="polite" hidden></p>
+<script>
+(() => {
+  const frame = document.getElementById('codex-visualization');
+  const toggle = document.getElementById('storybook-device-fullscreen');
+  const overlay = document.getElementById('storybook-device-orientation');
+  const landscape = document.getElementById('storybook-device-landscape');
+  const notice = document.getElementById('storybook-device-notice');
+  const portrait = matchMedia('(pointer: coarse) and (orientation: portrait)');
+  let changing = false;
+  let orientationHeld = false;
+  let noticeTimer;
+  let previousFocus;
+  let frameWasInert = false;
+  let bookFrame = null;
+  let bookInk = '#fff0cd';
+  let bookOverlay = false;
+  const safeProbe = document.createElement('div');
+  safeProbe.setAttribute('aria-hidden', 'true');
+  safeProbe.style.cssText = 'position:fixed;inset:0;visibility:hidden;pointer-events:none;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';
+  document.body.append(safeProbe);
+
+  function sendInsets() {
+    const style = getComputedStyle(safeProbe);
+    const insets = {};
+    for (const side of ['top', 'right', 'bottom', 'left']) insets[side] = parseFloat(style.getPropertyValue('padding-' + side)) || 0;
+    frame.contentWindow?.postMessage({ type: 'storybook-device-insets', insets }, '*');
+  }
+
+  function positionOnBook() {
+    toggle.hidden = bookOverlay && !portrait.matches;
+    const rect = portrait.matches ? null : bookFrame;
+    if (!rect) {
+      toggle.removeAttribute('data-book-frame');
+      toggle.style.removeProperty('left');
+      toggle.style.removeProperty('right');
+      toggle.style.removeProperty('top');
+      return;
+    }
+    const iframeRect = frame.getBoundingClientRect();
+    toggle.dataset.bookFrame = 'true';
+    toggle.style.setProperty('--storybook-host-ink', bookInk);
+    toggle.style.left = Math.max(0, Math.min(innerWidth - 44, iframeRect.left + rect.x + rect.width - 49)) + 'px';
+    toggle.style.top = Math.max(0, Math.min(innerHeight - 44, iframeRect.top + rect.y + 4)) + 'px';
+    toggle.style.right = 'auto';
+  }
+
+  function fullscreenElement() {
+    return document.fullscreenElement || document.webkitFullscreenElement;
+  }
+
+  function say(message) {
+    clearTimeout(noticeTimer);
+    notice.textContent = message;
+    notice.hidden = false;
+    noticeTimer = setTimeout(() => { notice.hidden = true; }, 6500);
+  }
+
+  function update() {
+    sendInsets();
+    positionOnBook();
+    const active = Boolean(fullscreenElement());
+    const label = active ? '전체화면 종료' : '전체화면으로 보기';
+    toggle.setAttribute('aria-pressed', String(active));
+    toggle.setAttribute('aria-label', label);
+    toggle.title = label;
+    document.documentElement.dataset.storybookFullscreen = String(active);
+    if (!active && orientationHeld) {
+      try { screen.orientation?.unlock(); } catch {}
+      orientationHeld = false;
+    }
+    const show = portrait.matches;
+    if (show === !overlay.hidden) return;
+    overlay.hidden = !show;
+    if (show) {
+      previousFocus = document.activeElement;
+      frameWasInert = frame.inert;
+      frame.inert = true;
+      landscape.focus({ preventScroll: true });
+    } else {
+      frame.inert = frameWasInert;
+      if (overlay.contains(document.activeElement) && previousFocus?.isConnected) {
+        previousFocus.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  async function lockLandscape() {
+    if (typeof screen.orientation?.lock !== 'function') return;
+    try {
+      await screen.orientation.lock('landscape');
+      orientationHeld = true;
+    } catch {
+      // Rotation stays under the device and browser's control when locking is unavailable.
+    }
+  }
+
+  async function enterLandscape() {
+    if (!fullscreenElement()) {
+      const request = document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen;
+      if (!request) {
+        const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+        say(standalone ? '홈 화면에서 열려 있어요. 기기를 가로로 돌려 주세요.' : '이 브라우저에서는 전체화면을 지원하지 않아요. 브라우저 메뉴의 “홈 화면에 추가”를 확인해 주세요.');
+        return;
+      }
+      try {
+        await request.call(document.documentElement);
+      } catch {
+        say('전체화면으로 바꿀 수 없어요. 기기를 가로로 돌려서 이용해 주세요.');
+        return;
+      }
+    }
+    await lockLandscape();
+  }
+
+  async function changeFullscreen(exit) {
+    if (changing) return;
+    changing = true;
+    try {
+      if (exit && fullscreenElement()) {
+        const leave = document.exitFullscreen || document.webkitExitFullscreen;
+        if (leave) await leave.call(document);
+      } else await enterLandscape();
+    } catch {
+      say('전체화면을 바꿀 수 없어요. 브라우저의 전체화면 종료 기능을 이용해 주세요.');
+    } finally {
+      changing = false;
+      update();
+    }
+  }
+
+  toggle.addEventListener('click', () => { void changeFullscreen(true); });
+  landscape.addEventListener('click', () => { void changeFullscreen(false); });
+  document.addEventListener('fullscreenchange', update);
+  document.addEventListener('webkitfullscreenchange', update);
+  if (portrait.addEventListener) portrait.addEventListener('change', update);
+  else portrait.addListener(update);
+  window.addEventListener('resize', update);
+  window.visualViewport?.addEventListener('resize', sendInsets);
+  frame.addEventListener('load', sendInsets);
+  window.addEventListener('message', event => {
+    if (event.source !== frame.contentWindow) return;
+    if (event.data?.type === 'storybook-device-ready') sendInsets();
+    if (event.data?.type === 'storybook-device-frame') {
+      bookOverlay = event.data.overlay === true;
+      const rect = event.data.rect;
+      if (rect === null) bookFrame = null;
+      else if (rect && ['x', 'y', 'width', 'height'].every(key => Number.isFinite(rect[key])) && rect.width >= 100 && rect.height >= 100) bookFrame = rect;
+      if (/^#[0-9a-f]{6}$/i.test(event.data.ink || '')) bookInk = event.data.ink;
+      positionOnBook();
+    }
+  });
+  update();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+
+/* Size the original bound book together with its illustration and controls. */
+html[data-visualize-standalone] #tori-library {
+  --frame-gutter: clamp(4px, 1vmin, 10px);
+  --frame-top: max(var(--frame-gutter), env(safe-area-inset-top, 0px), var(--storybook-host-safe-top, 0px));
+  --frame-right: max(var(--frame-gutter), env(safe-area-inset-right, 0px), var(--storybook-host-safe-right, 0px));
+  --frame-bottom: max(var(--frame-gutter), env(safe-area-inset-bottom, 0px), var(--storybook-host-safe-bottom, 0px));
+  --frame-left: max(var(--frame-gutter), env(safe-area-inset-left, 0px), var(--storybook-host-safe-left, 0px));
+}
+
+html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book]:not([hidden]) {
+  --book-max-art: var(--available-width);
+}
+
+/* Reserve the upper-right part of the same cover for fullscreen. */
+html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book] .ts-audio-tools,
+html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book] .ts-audio-tools:has(.ts-music-volume-control:not([hidden])) {
+  position: relative;
+  right: 52px;
+  max-width: calc(100% - 112px);
+}
+
+@media (min-aspect-ratio: 3 / 2), (max-height: 275px) and (min-aspect-ratio: 5 / 4) {
+  html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book] .ts-audio-tools,
+  html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book] .ts-audio-tools:has(.ts-music-volume-control:not([hidden])) {
+    top: 52px;
+    right: 0;
+    max-width: calc(100% - 8px);
+  }
+}
+
+.storybook-storyboard .storyboard-header { padding-inline-end: calc(clamp(10px, 2.4vw, 27px) + 56px); }
+
+/* Give the complete 3:2 illustration the largest possible area. Only the
+   control rail can become narrower; no extra paper is added beside the art. */
+@media (min-height: 250px) and (max-height: 500px) and (min-width: 441px) and (min-aspect-ratio: 3 / 2) {
+  html[data-visualize-standalone] #tori-library { --frame-gutter: 2px; }
+
+  html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book]:not([hidden]),
+  html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book]:not([hidden]):has(.ts-music-volume-control:not([hidden])) {
+    --phone-left-rail: 52px;
+    --phone-art-width: min(max(0px, calc(var(--available-width) - var(--phone-left-rail) - 64px)), max(0px, calc(1.5 * (var(--available-height) - 8px))));
+    --phone-right-rail: clamp(64px, calc(var(--available-width) - var(--phone-left-rail) - var(--phone-art-width)), 108px);
+    --music-space: var(--phone-right-rail);
+    --book-top-rim: 2px;
+    --book-bottom-rim: 2px;
+    --book-paper-lip: 4px;
+    --reader-width: var(--phone-art-width);
+    --book-left: var(--phone-left-rail);
+    --book-right: var(--phone-right-rail);
+    --book-turn-left: calc(4px - var(--book-left));
+    --book-turn-right: calc(4px - var(--book-right));
+  }
+
+  html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book] .ts-audio-tools,
+  html[data-visualize-standalone] #tori-library .ts-library-reader[data-open-book] .ts-audio-tools:has(.ts-music-volume-control:not([hidden])) {
+    justify-self: end;
+    width: calc(var(--phone-right-rail) - 8px);
+    max-width: calc(var(--phone-right-rail) - 8px);
+  }
+}
+
